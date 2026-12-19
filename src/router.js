@@ -1,7 +1,8 @@
 const { sendJson } = require('./utils');
 const h = require('./handlers');
 function route(req, res, url) {
-    const { method, pathname } = req;
+    const { method } = req;
+    const { pathname } = url;
     if (method === 'GET' && pathname === '/') {
         return sendJson(res, 200, {
             fullName: 'Assanbayev Yelaman',
@@ -10,7 +11,7 @@ function route(req, res, url) {
             resource: 'Books',
             endpoints: [
                 'GET /api/books',
-                'GET /api/books?author=<valve>',
+                'GET /api/books?author=<value>',
                 'GET /api/books/:id',
                 'POST /api/books',
                 'PUT /api/books/:id',
