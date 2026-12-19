@@ -1,0 +1,7 @@
+[
+    { "id": "1", "title": "1984", "author": "George Orwell", "year": 1949, "isRead": true, "createdAt": "2026-12-15T20:00:00.000Z", "updatedAt": "2026-12-15T20:00:00.000Z" },
+    { "id": "2", "title": "The Hobbit", "author": "J. R. R. Tolkien", "year": 1937, "isRead": false, "createdAt": "2026-12-16T20:00:00.000Z", "updatedAt": "2026-12-16T20:00:00.000Z" },
+    { "id": "3", "title": "The Great Gatsby", "author": "F. Scott Fitzgerald", "year": 1925, "isRead": true, "createdAt": "2026-12-17T20:00:00.000Z", "updatedAt": "2026-12-17T20:00:00.000Z" },
+    { "id": "4", "title": "To Kill a Mockingbird", "author": "Harper Lee", "year": 1960, "isRead": false, "createdAt": "2026-12-18T20:00:00.000Z", "updatedAt": "2026-12-18T20:00:00.000Z" },
+    { "id": "5", "title": "The Catcher in the Rye", "author": "J. D. Salinger", "year": 1951, "isRead": true, "createdAt": "2026-12-19T20:00:00.000Z", "updatedAt": "2026-12-19T20:00:00.000Z" }
+]
