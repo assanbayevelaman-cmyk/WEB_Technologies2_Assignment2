@@ -7,7 +7,6 @@ function sendJson(res, status, payload, headers = {}) {
     });
     res.end(body);
 }
-
 function parseBody(req) {
     return new Promise((resolve, reject) => {
         let raw = '';
@@ -24,7 +23,6 @@ function parseBody(req) {
         req.on('error', reject);
     }); 
 }
-
 module.exports = {
     sendJson,
     parseBody

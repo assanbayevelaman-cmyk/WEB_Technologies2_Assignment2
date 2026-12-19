@@ -7,6 +7,14 @@ function fail(res, status, message, details) {
     if (details) error.details = details;
     sendJson(res, status, { error });
 }
+async function readJson(req, res) {
+    try {
+        return await parseBody(req);
+    } catch {
+        fail(res, 400, 'Invalid JSON');
+        return null;
+    }
+}
 async function getAll(req, res, url) {
     const records = await storage.readAll();
     const author = url.searchParams.get('author');
@@ -21,7 +29,9 @@ async function getOne(req, res, id) {
     sendJson(res, 200, { data: record });
 }
 async function create(req, res) {
-    const body = await parseBody(req);
+    const body = await readJson(req, res);
+    if (body === null)
+        return;
     const errors = validateCreate(body);
     if (errors.length)
         return fail(res, 400, 'Validation failed', errors);
@@ -45,7 +55,9 @@ async function put(req, res, id) {
     const i = records.findIndex((r) => r.id === id);
     if (i === -1)
         return fail(res, 404, 'Book not found');
-    const body = await parseBody(req);
+    const body = await readJson(req, res);
+    if (body === null)
+        return;
     const errors = validateCreate(body);
     if (errors.length)
         return fail(res, 400, 'Validation failed', errors);
@@ -66,7 +78,9 @@ async function patch(req, res, id) {
     const i = records.findIndex((r) => r.id === id);
     if (i === -1)
         return fail(res, 404, 'Book not found');
-    const body = await parseBody(req);
+    const body = await readJson(req, res);
+    if (body === null)
+        return;
     const errors = validateUpdate(body);
     if (errors.length)
         return fail(res, 400, 'Validation failed', errors);
