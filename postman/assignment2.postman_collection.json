@@ -1,10 +1,10 @@
 {
   "info": {
-    "_postman_id": "f4567e15-4d40-4170-b133-38954b4b7243",
-    "name": "Assignment 1 - Books API",
+    "_postman_id": "5cbc1500-6a00-43c7-9f61-614f450eff0e",
+    "name": "Assignment 2 - Books API",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
     "_exporter_id": "60967342",
-    "_collection_link": "https://go.postman.co/collection/60967342-f4567e15-4d40-4170-b133-38954b4b7243?source=collection_link"
+    "_collection_link": "https://go.postman.co/collection/60967342-5cbc1500-6a00-43c7-9f61-614f450eff0e?source=collection_link"
   },
   "item": [
     {
@@ -50,7 +50,7 @@
           "response": []
         },
         {
-          "name": "GET /api/books?author=George Orwell",
+          "name": "GET /api/books?author=...",
           "request": {
             "method": "GET",
             "header": [],
@@ -76,7 +76,7 @@
           "response": []
         },
         {
-          "name": "GET /api/books/:id",
+          "name": "GET /api/books/1",
           "request": {
             "method": "GET",
             "header": [],
@@ -103,7 +103,7 @@
             "header": [],
             "body": {
               "mode": "raw",
-              "raw": "{\r\n    \"title\": \"New Book\",\r\n    \"author\": \"Test Author\",\r\n    \"year\": 2020,\r\n    \"isRead\": false\r\n}",
+              "raw": "{ \"title\": \"New Book\", \"author\": \"Test Author\", \"year\": 2020, \"isRead\": false }",
               "options": {
                 "raw": {
                   "language": "json"
@@ -126,13 +126,13 @@
           "response": []
         },
         {
-          "name": "PUT /api/books/:id",
+          "name": "PUT /api/books/1",
           "request": {
             "method": "PUT",
             "header": [],
             "body": {
               "mode": "raw",
-              "raw": "{\r\n    \"title\": \"Replaced Title\",\r\n    \"author\": \"Test Author\",\r\n    \"year\": 2021,\r\n    \"isRead\": true\r\n}",
+              "raw": "{ \"title\": \"Replaced\", \"author\": \"Test Author\", \"year\": 2021, \"isRead\": true }",
               "options": {
                 "raw": {
                   "language": "json"
@@ -156,13 +156,13 @@
           "response": []
         },
         {
-          "name": "PATCH /api/books/:id",
+          "name": "PATCH /api/books/1",
           "request": {
             "method": "PATCH",
             "header": [],
             "body": {
               "mode": "raw",
-              "raw": "{\r\n    \"isRead\": true\r\n}",
+              "raw": "{ \"isRead\": true }",
               "options": {
                 "raw": {
                   "language": "json"
@@ -186,7 +186,7 @@
           "response": []
         },
         {
-          "name": "DELETE /api/books/:id",
+          "name": "DELETE /api/books/1",
           "request": {
             "method": "DELETE",
             "header": [],
@@ -212,13 +212,33 @@
       "name": "Error cases",
       "item": [
         {
+          "name": "Error: 404 unknown path",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/unknown",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "unknown"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
           "name": "Error: invalid JSON",
           "request": {
             "method": "POST",
             "header": [],
             "body": {
               "mode": "raw",
-              "raw": "{invalid json",
+              "raw": "{invalid",
               "options": {
                 "raw": {
                   "language": "json"
@@ -247,7 +267,7 @@
             "header": [],
             "body": {
               "mode": "raw",
-              "raw": "{\r\n    \"title\": \"\",\r\n    \"year\": 1000\r\n}",
+              "raw": "{ \"title\": \"\", \"year\": 1000 }",
               "options": {
                 "raw": {
                   "language": "json"
