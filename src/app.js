@@ -19,7 +19,7 @@ app.get('/', (req, res) => {
             'GET /api/books?author=<value>',
             'GET /api/books/:id',
             'POST /api/books',
-            'PUT /april/books/:id',
+            'PUT /api/books/:id',
             'PATCH /api/books/:id',
             'DELETE /api/books/:id',
         ],
